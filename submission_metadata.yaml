@@ -1,0 +1,66 @@
+# Redrob Hackathon — Submission Metadata
+
+team_name: "RecruitIQ"
+
+primary_contact:
+  name: "Team Member"
+  email: "your@email.com"
+  phone: "+91-XXXXXXXXXX"
+
+team_members:
+  - name: "Team Member"
+    email: "your@email.com"
+    role: "ML Engineer"
+
+github_repo: "https://github.com/YOUR_USERNAME/recruitiq"
+sandbox_link: "https://huggingface.co/spaces/YOUR_USERNAME/recruitiq"
+
+reproduce_command: "python rank.py --candidates data/candidates.jsonl.gz --out submission.csv"
+
+compute:
+  platform: "Local CPU machine"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.11"
+  os: "Ubuntu / macOS"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: true
+  pre_computation_time_minutes: 4
+
+ai_tools_used:
+  - "Claude"
+  - "GitHub Copilot"
+
+ai_usage_summary: |
+  Claude used for architecture design and code review.
+  GitHub Copilot for autocomplete.
+  No candidate data was fed to any external LLM.
+  All ranking runs entirely locally, no API calls during ranking.
+
+methodology_summary: |
+  RecruitIQ is a 5-component hybrid candidate ranking system that goes beyond
+  keyword matching. Pipeline:
+  1. JD Intelligence Engine: Structured extraction of must-have skills (6 capability
+     clusters), nice-to-haves, and explicit JD disqualifiers into a scored rubric.
+  2. Candidate Encoder: TF-IDF + Truncated SVD (128-d LSA embeddings) on all
+     100K candidates. Pure numpy/sklearn, CPU-only, ~3min offline precompute.
+  3. ANN Retrieval: Pure-numpy cosine similarity search (dot product on L2-normalized
+     vectors) returns top-800 semantically similar candidates in milliseconds.
+  4. Honeypot Filter: 4-rule detector for impossible profiles (YOE mismatch, expert
+     skills with 0 duration, contradictory career, all-expert skill lists).
+  5. Hybrid Re-Ranker: Weighted combination of Skill Fit (35%), Career Score (25%),
+     Temporal Decay (15%), Redrob Signals (15%), Gap Bridge (10%). Semantic similarity
+     blended at 25% on top.
+  6. Adversarial Bias Firewall: Multiplier penalties for consulting-only careers,
+     wrong domain, title-chasing. No institution prestige used anywhere.
+  7. Explainability Engine: Rank-calibrated, evidence-based 1-2 sentence reasoning
+     citing specific skills, YOE, response rates, and acknowledged concerns.
+  Runtime: ~15s after precompute. Total first run: ~4 min on 16GB CPU.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true

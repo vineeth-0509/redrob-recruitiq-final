@@ -1,0 +1,7 @@
+# RecruitIQ — Redrob Hackathon
+# All packages available on PyPI, CPU-only, no network at ranking time
+
+numpy>=1.24.0
+pandas>=1.5.0
+scikit-learn>=1.2.0
+streamlit>=1.28.0
